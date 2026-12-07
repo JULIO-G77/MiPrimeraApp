@@ -1,0 +1,58 @@
+name: Compilar y ejecutar la app Android
+
+on:
+  workflow_dispatch:      # permite ejecutarlo con el botón "Run workflow"
+  push:
+    branches: [ main ]
+
+jobs:
+  compilar-y-probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 17 (JDK)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compilar la aplicación (genera el APK)
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace 2>&1 | tee compilacion.log
+
+      - name: Guardar el APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: APK-MiPrimeraApp
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            compilacion.log
+          if-no-files-found: warn
+
+      - name: Habilitar aceleración KVM para el emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Ejecutar la app en un emulador Android y tomar capturas
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: bash ci/ejecutar_en_emulador.sh
+
+      - name: Guardar las capturas y registros de la ejecución
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Evidencias-ejecucion
+          path: evidencias/
+          if-no-files-found: warn

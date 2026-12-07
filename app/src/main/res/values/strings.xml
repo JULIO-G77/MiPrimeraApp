@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Mi primera app</string>
+    <string name="titulo">¡Hola, mundo!</string>
+    <string name="mensaje_inicial">Esta es mi primera aplicación Android, creada en el SENA.</string>
+    <string name="boton_saludar">Saludar</string>
+    <string name="mensaje_pulsaciones">Has pulsado el botón %1$d veces</string>
+    <string name="aviso_saludo">¡Hola desde Android!</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.MiPrimeraApp" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">#15803D</item>
+        <item name="colorPrimaryDark">#14532D</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#1E90FF</item>
+    </style>
+</resources>
